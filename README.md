@@ -53,7 +53,7 @@ exchanger equals the imposed chip load to 0%.
 ## Quickstart
 
 ```bash
-git clone https://github.com/[your-handle]/[repo].git
+git clone https://github.com/sgoudarzi/cooling-loop-1d.git
 cd [repo]
 pip install -r requirements.txt
 
