@@ -103,7 +103,8 @@ This 1D loop is the middle rung of a 0D/1D/3D + data-driven workflow:
 
 - **3D** — conjugate-heat-transfer cold-plate simulation (high fidelity) → [link]
 - **1D** — this loop model (system level, fast) → *here*
-- **ROM** — surrogate trained on `rom_dataset.csv` (real-time) → [link]
+- **ROM** — surrogate trained on `rom_dataset.csv` (real-time) → https://github.com/sgoudarzi/cooling-loop-surrogate
+git add README.md
 
 The 3D model informs component coefficients; this loop generates the training
 data; the surrogate makes it real-time. One physics problem, three fidelities.
