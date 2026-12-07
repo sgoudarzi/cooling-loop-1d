@@ -1,10 +1,10 @@
 """
-make_figures.py — generate the validation figures for the README.
+make_figures.py: generate the validation figures for the README.
 
 Produces three PNGs in ./figures/ :
-  1. operating_point.png  — pump curve vs system curve, operating point marked
-  2. transient.png        — BDF transient approaching the analytical steady state
-  3. validation_rth.png   — model thermal resistance vs the closed-form reference
+  1. operating_point.png : pump curve vs system curve, operating point marked
+  2. transient.png       : BDF transient approaching the analytical steady state
+  3. validation_rth.png  : model thermal resistance vs the closed-form reference
 
 Run after loop1d.py is importable from the same directory:
     python make_figures.py
@@ -24,7 +24,7 @@ plt.rcParams.update({
 })
 
 # --------------------------------------------------------------------------
-# Figure 1 — hydraulic operating point (pump curve meets system curve)
+# Figure 1: hydraulic operating point (pump curve meets system curve)
 # --------------------------------------------------------------------------
 loop = Loop()
 mdot_op = solve_hydraulic(loop)
@@ -54,7 +54,7 @@ fig.savefig("figures/operating_point.png")
 plt.close(fig)
 
 # --------------------------------------------------------------------------
-# Figure 2 — transient approach to the analytical steady state
+# Figure 2: transient approach to the analytical steady state
 # --------------------------------------------------------------------------
 loop = Loop()
 mdot = solve_hydraulic(loop)
@@ -84,7 +84,7 @@ fig.savefig("figures/transient.png")
 plt.close(fig)
 
 # --------------------------------------------------------------------------
-# Figure 3 — thermal-resistance validation vs closed form, across flow
+# Figure 3: thermal-resistance validation vs closed form, across flow
 # --------------------------------------------------------------------------
 speeds = np.linspace(0.45, 1.0, 12)
 mdots, R_model, R_ref = [], [], []

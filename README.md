@@ -1,7 +1,7 @@
 # 1D thermal-hydraulic model of a liquid cooling loop
 
-A lumped-parameter (1D) model of a single pumped cooling loop — pump, cold
-plate, and heat exchanger — that solves for the operating flow rate and the
+A lumped-parameter (1D) model of a single pumped cooling loop (pump, cold
+plate, and heat exchanger) that solves for the operating flow rate and the
 steady and transient temperatures around the loop. Every result is checked
 against a closed-form reference, so the model verifies itself.
 
@@ -25,8 +25,8 @@ exchanger uses a counterflow effectiveness-NTU model.
 
 ## Validation
 
-The model is verified three independent ways against analytical references —
-the check a reviewer should look at first.
+The model is verified three independent ways against analytical references.
+This is the check a reviewer should look at first.
 
 **1. Hydraulic operating point** matches the closed-form intersection of the
 pump and system curves (residual ~1e-11 Pa).
@@ -42,7 +42,7 @@ the closed form predict (dotted lines).
 **3. Cold-plate thermal resistance matches the closed form** across the full
 flow range. The model output lands on `R_th = 1/hA + 1/(ṁ·cp)` to within
 machine precision (max relative error ~1e-15). Note that `R_th` depends only on
-flow, not on heat load — a convective resistance plus a caloric (flow-rate)
+flow, not on heat load. It is a convective resistance plus a caloric (flow-rate)
 resistance.
 
 ![Thermal-resistance validation](figures/validation_rth.png)
@@ -54,7 +54,7 @@ exchanger equals the imposed chip load to 0%.
 
 ```bash
 git clone https://github.com/sgoudarzi/cooling-loop-1d.git
-cd [repo]
+cd cooling-loop-1d
 pip install -r requirements.txt
 
 python loop1d.py        # solve a nominal case + run the validation self-test
@@ -83,7 +83,7 @@ sweep(
 ```
 
 Each row pairs inputs (`Q_chip`, `pump_speed`, `mdot`, `T_cold_in`) with targets
-(`R_th`, `T_wall` as a junction proxy, `T_cp`, `eps`) — ready to train a
+(`R_th`, `T_wall` as a junction proxy, `T_cp`, `eps`), ready to train a
 surrogate / reduced-order model that predicts loop performance in microseconds.
 
 ## Roadmap
@@ -92,7 +92,7 @@ The model is intentionally a clean core to build on:
 
 - [ ] Add pipe control volumes for transport lag (currently adiabatic links)
 - [ ] Replace the scalar hydraulic solve with a nodal Newton-Raphson solve for
-      parallel branches — multiple cold plates / rack manifolds
+      parallel branches (multiple cold plates / rack manifolds)
 - [ ] Outer Picard loop for temperature-dependent ρ, μ, cp
 - [ ] Distributed multi-node heat exchanger for fast-transient fidelity
 - [ ] Port the verified components to OpenModelica (acausal / equation-based)
@@ -101,12 +101,11 @@ The model is intentionally a clean core to build on:
 
 This 1D loop is the middle rung of a 0D/1D/3D + data-driven workflow:
 
-- **3D** — conjugate-heat-transfer cold-plate simulation (high fidelity) → [link]
-- **1D** — this loop model (system level, fast) → *here*
-- **ROM** — surrogate trained on `rom_dataset.csv` (real-time) → https://github.com/sgoudarzi/cooling-loop-surrogate
-git add README.md
+- **3D**: conjugate-heat-transfer cold-plate simulation (high fidelity), planned, not yet published
+- **1D**: this loop model (system level, fast) → *here*
+- **ROM**: surrogate trained on `rom_dataset.csv` (real-time) → https://github.com/sgoudarzi/cooling-loop-surrogate
 
-The 3D model informs component coefficients; this loop generates the training
+A 3D model would inform the component coefficients; this loop generates the training
 data; the surrogate makes it real-time. One physics problem, three fidelities.
 
 ---
